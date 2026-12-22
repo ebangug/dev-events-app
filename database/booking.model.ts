@@ -11,8 +11,7 @@ export interface BookingRecord {
 
 const bookingSchema = new Schema<BookingRecord>(
   {
-    // Index the reference for queries that list bookings for an event.
-    eventId: { type: Schema.Types.ObjectId, ref: Event.modelName, required: true, index: true },
+    eventId: { type: Schema.Types.ObjectId, ref: Event.modelName, required: true },
     email: {
       type: String,
       required: true,
@@ -22,6 +21,8 @@ const bookingSchema = new Schema<BookingRecord>(
   },
   { timestamps: true },
 );
+
+bookingSchema.index({ eventId: 1, email: 1 }, { unique: true });
 
 bookingSchema.pre("save", async function () {
   // Read in the booking's session so the check can see events created in the same transaction.
