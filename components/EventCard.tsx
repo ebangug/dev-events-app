@@ -1,10 +1,17 @@
+'use client'
+
 import Image from "next/image";
+import posthog from "posthog-js";
 import Link from "next/link";
 import { EventItem } from "@/lib/constants";
 
 const EventCard = ({ title, image, location, date, time }: EventItem) => {
     return (
-        <Link href={`/events`} id="event-card">
+        <Link
+            href={`/events`}
+            id="event-card"
+            onClick={() => posthog.capture('event_card_clicked', { event_title: title, event_location: location, event_date: date, event_time: time })}
+        >
             <Image src={image} alt={title} width={410} height={300} className="poster" />
 
             <div className="flex flex-row gap-2">
@@ -14,7 +21,7 @@ const EventCard = ({ title, image, location, date, time }: EventItem) => {
 
             <p className="title">{title}</p>
 
-            <p className="datetime">
+            <div className="datetime">
                 <div>
                     <Image src="/icons/calendar.svg" alt="date" width={14} height={14} />
                     <p>{date}</p>
@@ -23,7 +30,7 @@ const EventCard = ({ title, image, location, date, time }: EventItem) => {
                     <Image src="/icons/clock.svg" alt="time" width={14} height={14} />
                     <p>{time}</p>
                 </div>
-            </p>
+            </div>
         </Link>
     )
 }
