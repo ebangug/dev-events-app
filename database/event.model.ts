@@ -72,7 +72,7 @@ function normalizeDate(value: string): string {
 }
 
 function normalizeTime(value: string): string {
-  const times = value.split(/\s*[-–]\s*/);
+  const times = value.split(/[-–]/).map((part) => part.trim());
   if (times.length > 2) {
     throw new Error("Event time must contain at most two clock times.");
   }
