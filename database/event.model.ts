@@ -1,6 +1,8 @@
 import "server-only";
 import { model, models, Schema, type Model } from "mongoose";
 
+export class EventValidationError extends Error {}
+
 export interface EventRecord {
   title: string;
   slug: string;
@@ -56,7 +58,7 @@ const eventSchema = new Schema<EventRecord>(
 function normalizeDate(value: string): string {
   const parts = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
   if (!parts) {
-    throw new Error("Event date must use YYYY-MM-DD.");
+    throw new EventValidationError("Event date must use YYYY-MM-DD.");
   }
 
   const [, year, month, day] = parts;
@@ -65,7 +67,7 @@ function normalizeDate(value: string): string {
 
   // Round-trip in UTC to reject impossible dates without shifting the calendar day.
   if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== isoDate) {
-    throw new Error("Event date must be a valid calendar date.");
+    throw new EventValidationError("Event date must be a valid calendar date.");
   }
 
   return isoDate;
@@ -74,7 +76,7 @@ function normalizeDate(value: string): string {
 function normalizeTime(value: string): string {
   const times = value.split(/[-–]/).map((part) => part.trim());
   if (times.length > 2) {
-    throw new Error("Event time must contain at most two clock times.");
+    throw new EventValidationError("Event time must contain at most two clock times.");
   }
 
   return times.map(formatClockTime).join(" - ");
@@ -83,14 +85,14 @@ function normalizeTime(value: string): string {
 function formatClockTime(value: string): string {
   const match = /^(\d{1,2}):([0-5]\d)(?:\s*(AM|PM))?$/i.exec(value);
   if (!match) {
-    throw new Error("Event time must use HH:mm or a range such as 09:00 - 17:00.");
+    throw new EventValidationError("Event time must use HH:mm or a range such as 09:00 - 17:00.");
   }
 
   const [, hours, minutes, period] = match;
   const hour = Number(hours);
 
   if (period ? hour < 1 || hour > 12 : hour > 23) {
-    throw new Error("Event time contains an invalid hour.");
+    throw new EventValidationError("Event time contains an invalid hour.");
   }
 
   const hour24 = period ? (hour % 12) + (period.toUpperCase() === "PM" ? 12 : 0) : hour;
@@ -108,10 +110,10 @@ eventSchema.pre("save", function () {
       .replace(/^-|-$/g, "");
 
     if (!this.slug) {
-      throw new Error("Event title must contain a letter or number to generate a slug.");
+      throw new EventValidationError("Event title must contain a letter or number to generate a slug.");
     }
   } else if (this.isModified("slug")) {
-    throw new Error("Change the event title to update its slug.");
+    throw new EventValidationError("Change the event title to update its slug.");
   }
 
   this.date = normalizeDate(this.date);

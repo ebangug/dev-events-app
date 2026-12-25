@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Event publishing
+
+Featured Events and event details read from MongoDB using `MONGODB_URI`.
+
+To enable `POST /api/events`, set the server-only `EVENTS_WRITE_TOKEN` in
+`.env.local` or your deployment environment. Generate a token with
+`openssl rand -hex 32` and give it only to trusted publishers. Include
+`Authorization: Bearer <token>` with the multipart upload request. Publishing
+is disabled when the token is unset. Event reads are public.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
