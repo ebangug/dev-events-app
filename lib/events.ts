@@ -2,7 +2,7 @@ import "server-only";
 
 import { Event } from "@/database/event.model";
 import { connectDB } from "@/lib/mongodb";
-import { cacheLife, cacheTag, io } from "next/cache";
+import { cacheLife, io } from "next/cache";
 
 export async function listEvents() {
     'use cache';

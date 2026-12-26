@@ -1,8 +1,7 @@
 import BookEvent from "@/components/BookEvent";
 import EventCard from "@/components/EventCard";
-import type { EventRecord } from "@/database/event.model";
+import { findEventBySlug } from "@/lib/events";
 import { getSimilarEventsByslug } from "@/lib/actions/event.actions";
-import { BASE_URL } from "@/lib/utils";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -39,11 +38,9 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
     cacheLife('hours')
 
     const { slug } = await params;
-    const response = await fetch(`${BASE_URL}/api/events/${slug}`);
-    const { event } = (await response.json()) as { event: EventRecord };
+    const event = await findEventBySlug(slug);
 
     if (!event) notFound();
-    if (!response.ok) throw new Error(`Coult not fetch event with slug ${slug}`);
 
     const bookings = 10;
 
@@ -95,15 +92,15 @@ async function EventDetails({ params }: Pick<PageProps<"/events/[slug]">, "param
                             <p className="text-sm">Be the first to book your spot!</p>
                         )}
 
-                        <BookEvent eventId={event._id} slug={event.slug} />
+                        <BookEvent eventId={event._id.toString()} slug={event.slug} />
                     </div>
                 </aside>
             </div>
 
             <div className="flex w-full flex-col gap-4 pt-20">
                 <h2>Similar Events</h2>
-                {similarEvents.length > 0 ? similarEvents.map((similarEvent) => (
-                    <EventCard key={similarEvent.slug} {...similarEvent} _id={similarEvent._id.toString()} />
+                {similarEvents.length > 0 ? similarEvents.map(({ slug, title, image, location, date, time }) => (
+                    <EventCard key={slug} slug={slug} title={title} image={image} location={location} date={date} time={time} />
                 )) : 'No similar event to be displayed'}
             </div>
         </section>

@@ -3,9 +3,11 @@
 import Image from "next/image";
 import posthog from "posthog-js";
 import Link from "next/link";
-import { EventRecord } from "@/database/event.model";
+import type { EventRecord } from "@/database/event.model";
 
-const EventCard = ({ _id, title, slug, image, location, date, time }: EventRecord) => {
+type EventCardProps = Pick<EventRecord, "title" | "slug" | "image" | "location" | "date" | "time">;
+
+const EventCard = ({ title, slug, image, location, date, time }: EventCardProps) => {
     return (
         <Link
             href={`/events/${slug}`}
