@@ -1,9 +1,10 @@
 import "server-only";
 import { model, models, Schema, type Model } from "mongoose";
 
-export class EventValidationError extends Error {}
+export class EventValidationError extends Error { }
 
 export interface EventRecord {
+  _id: string;
   title: string;
   slug: string;
   description: string;
