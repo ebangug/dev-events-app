@@ -3,12 +3,12 @@
 import Image from "next/image";
 import posthog from "posthog-js";
 import Link from "next/link";
-import { EventItem } from "@/lib/constants";
+import { EventRecord } from "@/database/event.model";
 
-const EventCard = ({ title, image, location, date, time }: EventItem) => {
+const EventCard = ({ _id, title, slug, image, location, date, time }: EventRecord) => {
     return (
         <Link
-            href={`/events`}
+            href={`/events/${slug}`}
             id="event-card"
             onClick={() => posthog.capture('event_card_clicked', { event_title: title, event_location: location, event_date: date, event_time: time })}
         >

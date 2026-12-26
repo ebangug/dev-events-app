@@ -4,6 +4,7 @@ import { Event } from "./event.model";
 
 export interface BookingRecord {
   eventId: Types.ObjectId;
+  slug: string;
   email: string;
   createdAt: Date;
   updatedAt: Date;
@@ -12,6 +13,7 @@ export interface BookingRecord {
 const bookingSchema = new Schema<BookingRecord>(
   {
     eventId: { type: Schema.Types.ObjectId, ref: Event.modelName, required: true },
+    slug: { type: String, required: true, trim: true },
     email: {
       type: String,
       required: true,

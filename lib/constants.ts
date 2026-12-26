@@ -1,5 +1,6 @@
 
 export type EventItem = {
+    id: string;
     title: string;
     image: string;
     slug: string;
@@ -10,6 +11,7 @@ export type EventItem = {
 
 export const events: EventItem[] = [
     {
+        id: "react-conf-2024",
         slug: "react-conf-2024",
         image: "/images/event1.png",
         title: "React Conf 2024",
@@ -18,6 +20,7 @@ export const events: EventItem[] = [
         time: "9:00 AM - 6:00 PM",
     },
     {
+        id: "nextjs-summit",
         slug: "nextjs-summit",
         image: "/images/event2.png",
         title: "Next.js Summit",
@@ -26,6 +29,7 @@ export const events: EventItem[] = [
         time: "10:00 AM - 5:00 PM",
     },
     {
+        id: "javascript-world",
         slug: "javascript-world",
         image: "/images/event3.png",
         title: "JavaScript World Conference",
@@ -34,6 +38,7 @@ export const events: EventItem[] = [
         time: "8:30 AM - 7:00 PM",
     },
     {
+        id: "ai-hackathon-2024",
         slug: "ai-hackathon-2024",
         image: "/images/event4.png",
         title: "AI Innovation Hackathon",
@@ -42,6 +47,7 @@ export const events: EventItem[] = [
         time: "48 Hours",
     },
     {
+        id: "web3-developer-meetup",
         slug: "web3-developer-meetup",
         image: "/images/event5.png",
         title: "Web3 Developer Meetup",
@@ -50,6 +56,7 @@ export const events: EventItem[] = [
         time: "6:00 PM - 9:00 PM",
     },
     {
+        id: "fullstack-conference",
         slug: "fullstack-conference",
         image: "/images/event6.png",
         title: "Full Stack Conference",
@@ -58,6 +65,7 @@ export const events: EventItem[] = [
         time: "9:00 AM - 6:00 PM",
     },
     {
+        id: "devops-unleashed",
         slug: "devops-unleashed",
         image: "/images/event1.png",
         title: "DevOps Unleashed",
@@ -66,6 +74,7 @@ export const events: EventItem[] = [
         time: "8:00 AM - 5:30 PM",
     },
     {
+        id: "mobile-dev-summit",
         slug: "mobile-dev-summit",
         image: "/images/event2.png",
         title: "Mobile Development Summit",
@@ -74,6 +83,7 @@ export const events: EventItem[] = [
         time: "9:30 AM - 6:00 PM",
     },
     {
+        id: "cybersecurity-conference",
         slug: "cybersecurity-conference",
         image: "/images/event3.png",
         title: "Cybersecurity Conference",
@@ -82,6 +92,7 @@ export const events: EventItem[] = [
         time: "8:00 AM - 7:00 PM",
     },
     {
+        id: "data-science-hackathon",
         slug: "data-science-hackathon",
         image: "/images/event4.png",
         title: "Data Science Hackathon",
@@ -90,6 +101,7 @@ export const events: EventItem[] = [
         time: "72 Hours",
     },
     {
+        id: "cloud-native-meetup",
         slug: "cloud-native-meetup",
         image: "/images/event5.png",
         title: "Cloud Native Meetup",
@@ -98,6 +110,7 @@ export const events: EventItem[] = [
         time: "6:30 PM - 9:00 PM",
     },
     {
+        id: "frontend-masters",
         slug: "frontend-masters",
         image: "/images/event6.png",
         title: "Frontend Masters Conference",

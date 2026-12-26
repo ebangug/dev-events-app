@@ -12,7 +12,7 @@ async function Events() {
 
       <ul className="events">
         {events.map(({ slug, title, image, location, date, time }) => (
-          <li key={slug}>
+          <li key={slug} className="list-none">
             <EventCard slug={slug} title={title} image={image} location={location} date={date} time={time} />
           </li>
         ))}
