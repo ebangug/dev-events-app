@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import { importX } from 'eslint-plugin-import-x';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -13,6 +14,12 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  importX.flatConfigs.recommended,
+  {
+    rules: {
+      'import-x/no-unresolved': 'error',
+    },
+  },
 ]);
 
 export default eslintConfig;
